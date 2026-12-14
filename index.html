@@ -74,7 +74,7 @@
     .digital { font-size: clamp(2.6rem, 4.4vw, 4.4rem); }
   }
   header { display: flex; align-items: center; gap: 10px; }
-  h1 { font-size: 1.05rem; font-weight: 600; letter-spacing: 0.04em; margin: 0; text-transform: uppercase; white-space: nowrap; }
+  h1 { font-size: 1.15rem; font-weight: 650; margin: 0; white-space: nowrap; }
   .loc { flex: 1; min-width: 0; text-align: right; font-size: 0.8rem; color: var(--muted); font-variant-numeric: tabular-nums;
          overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .panel {
@@ -164,10 +164,11 @@
     font-size: 0.85rem; line-height: 1.4; padding: 12px 14px; border-radius: 14px;
     background: rgba(255, 138, 92, 0.18); border: 1px solid rgba(255, 138, 92, 0.4);
   }
-  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; column-gap: 16px; }
   #pDetails .banner { margin: 0; }
-  .cell { padding: 12px 14px; border-radius: 14px; background: rgba(255,255,255,0.06); min-width: 0; }
-  .cell .k { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+  .cell { padding: 10px 0; border-top: 1px solid var(--panel-border); min-width: 0; }
+  .grid > .cell:nth-child(-n+2) { border-top: 0; padding-top: 2px; }
+  .cell .k { font-size: 0.8rem; color: var(--muted); }
   .cell .v { font-size: 1.1rem; margin-top: 3px; font-variant-numeric: tabular-nums; }
   .cell .s { font-size: 0.75rem; color: var(--muted); margin-top: 2px; }
   .cell.wide { grid-column: 1 / -1; }
@@ -181,12 +182,20 @@
   button.primary { background: var(--accent); border-color: transparent; color: #1d1020; font-weight: 600; }
   .note { font-size: 0.75rem; color: var(--muted); text-align: center; line-height: 1.4; margin: 0; }
   .opts { display: flex; flex-direction: column; gap: 10px; }
-  .opts .k { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
-  .toggles { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .opts .k { font-size: 0.88rem; font-weight: 600; color: var(--text); margin-top: 4px; }
+  .toggles { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 12px; }
   .tog {
-    display: flex; align-items: center; gap: 8px; text-align: left; padding: 9px 10px;
-    font-size: 0.82rem; border-radius: 10px; min-width: 0;
+    display: flex; align-items: center; gap: 8px; text-align: left; padding: 7px 0;
+    font-size: 0.85rem; border-radius: 0; min-width: 0; background: none; border: 0;
   }
+  .tog:hover { background: none; color: var(--text); }
+  .more { border-top: 1px solid var(--panel-border); padding-top: 6px; }
+  .more > summary { cursor: pointer; list-style: none; font-size: 0.85rem; color: var(--muted); padding: 6px 0; display: flex; align-items: center; gap: 6px; }
+  .more > summary::-webkit-details-marker { display: none; }
+  .more > summary::before { content: ""; border: 4.5px solid transparent; border-left-color: currentColor; margin-right: 2px; transition: transform .15s; transform-origin: 25% 50%; }
+  .more[open] > summary::before { transform: rotate(90deg); }
+  .more[open] > summary { color: var(--text); }
+  .more-b { display: flex; flex-direction: column; gap: 10px; padding: 4px 0 6px; }
   .tog::before {
     content: ""; flex: none; width: 26px; height: 15px; border-radius: 8px;
     background: rgba(255,255,255,0.18) radial-gradient(circle at 7.5px 50%, var(--text) 5px, transparent 5.5px);
@@ -269,7 +278,7 @@
   .update-row { display: flex; align-items: center; gap: 10px; }
   .update-row button { flex: none; padding: 7px 12px; font-size: 0.8rem; }
   .update-row span { font-size: 0.78rem; color: var(--muted); }
-  .about h3 { margin: 4px 0 0; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); font-weight: 600; }
+  .about h3 { margin: 6px 0 0; font-size: 0.9rem; color: var(--text); font-weight: 600; }
   .err { color: #ffb4a0; font-size: 0.82rem; min-height: 1em; }
 
   /* Tabs: Details, Rate, Display, Legend. Tap the open tab (or the arrow) to collapse. */
@@ -285,7 +294,7 @@
   .side .tabpanel.active { display: flex; }
   .side.collapsed .tabpanel { display: none; }
   .layout.dash .tabpanel[data-title]::before {
-    content: attr(data-title); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted);
+    content: attr(data-title); font-size: 0.95rem; font-weight: 650; color: var(--text);
   }
   .wide-only { display: none !important; }
   @media (min-width: 1180px) { .wide-only { display: flex !important; } }
@@ -328,15 +337,14 @@
   #radarBlips .pr { fill: none; stroke: var(--ink); stroke-width: 0.6; }
   /* Rate graph */
   .ghead { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap; }
-  .ghead .k { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+  .ghead .k { font-size: 0.88rem; font-weight: 600; color: var(--text); }
   .gsub { font-size: 0.72rem; color: var(--muted); }
   /* The graph always spans exactly 24 hours across its full width. */
   .gbox { border-radius: 10px; background: rgba(0,0,0,0.18); cursor: crosshair; touch-action: pan-y; overflow: hidden; }
   #graph { display: block; width: 100%; height: 170px; }
   /* Hover details sit in their own strip under the graph, never on top of it. */
   .gtip {
-    min-height: calc(4 * 1.4em + 12px); padding: 6px 9px; border-radius: 8px;
-    background: rgba(255,255,255,0.05); border: 1px solid var(--panel-border);
+    min-height: calc(4 * 1.4em + 12px); padding: 6px 0 0;
     font-size: 0.74rem; line-height: 1.4; font-variant-numeric: tabular-nums;
   }
   .gtip > div { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -350,7 +358,7 @@
   .lg svg { width: 26px; height: 12px; flex: none; margin-top: 3px; overflow: visible; }
   .lg b { color: var(--text); font-weight: 600; }
   .legendp .note { text-align: left; }
-  .lgh { margin: 4px 0 0; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); font-weight: 600; }
+  .lgh { margin: 6px 0 0; font-size: 0.88rem; color: var(--text); font-weight: 600; }
   .lg.tabsd li { display: block; }
   /* Wide and tall: the open tab fills the side column and scrolls; in the
      dashboard each panel shrinks to share its column and scrolls. */
@@ -479,19 +487,12 @@
         <button type="button" id="mainNorm" aria-pressed="false">Daylight time</button>
       </div>
       <div class="toggles">
-        <button class="tog" type="button" id="togSmooth" aria-pressed="false" style="grid-column: 1 / -1" title="Speed up and slow down smoothly instead of snapping at sunrise and sunset"><span>Smooth daylight rate</span></button>
-        <button class="tog" type="button" id="togDial" aria-pressed="false"><span>12-hour dial</span></button>
-        <button class="tog" type="button" id="tog24" aria-pressed="false"><span>24-hour labels</span></button>
-        <button class="tog" type="button" id="togSec" aria-pressed="true"><span>Second hands</span></button>
-        <button class="tog" type="button" id="togLines" aria-pressed="true"><span>Sun lines</span></button>
-        <button class="tog" type="button" id="togMs" aria-pressed="false"><span>Milliseconds</span></button>
-        <button class="tog" type="button" id="togRuler" aria-pressed="false"><span>Ruler hands</span></button>
-        <button class="tog" type="button" id="togArc" aria-pressed="true"><span>Progress arc</span></button>
-        <button class="tog" type="button" id="togArcPrev" aria-pressed="true" title="Arc from the last triangle to the main hour hand"><span>Since-last arc</span></button>
         <button class="tog" type="button" id="togOther" aria-pressed="true"><span id="togOtherText">Daylight hands</span></button>
-        <button class="tog wide-only" type="button" id="togDash" aria-pressed="true" title="On wide screens, spread every panel around the clock instead of using tabs"><span>Dashboard</span></button>
+        <button class="tog" type="button" id="togSec" aria-pressed="true"><span>Second hands</span></button>
+        <button class="tog" type="button" id="togDial" aria-pressed="false"><span>12-hour dial</span></button>
+        <button class="tog" type="button" id="togLines" aria-pressed="true"><span>Sun lines</span></button>
+        <button class="tog" type="button" id="togArc" aria-pressed="true"><span>Progress arc</span></button>
       </div>
-      <label class="dens">Label density<input type="range" id="densIn" min="1" max="4" step="1" value="2"><span id="densOut"></span></label>
       <label class="k" for="themeSel">Theme</label>
       <div class="theme-row">
         <select id="themeSel" aria-label="Theme"></select>
@@ -502,6 +503,21 @@
         <select id="bgSel" aria-label="Background gradient"></select>
         <span class="swatch" aria-hidden="true"><i id="swBg"></i></span>
       </div>
+      <div class="k wide-only">Layout</div>
+      <div class="toggles wide-only">
+        <button class="tog" type="button" id="togDash" aria-pressed="true" title="On wide screens, spread every panel around the clock instead of using tabs"><span>Dashboard on wide screens</span></button>
+      </div>
+      <details class="more" id="moreDisplay">
+        <summary>More display options</summary>
+        <div class="more-b">
+      <div class="toggles">
+        <button class="tog" type="button" id="togSmooth" aria-pressed="false" style="grid-column: 1 / -1" title="Speed up and slow down smoothly instead of snapping at sunrise and sunset"><span>Smooth daylight rate</span></button>
+        <button class="tog" type="button" id="tog24" aria-pressed="false"><span>24-hour labels</span></button>
+        <button class="tog" type="button" id="togMs" aria-pressed="false"><span>Milliseconds</span></button>
+        <button class="tog" type="button" id="togRuler" aria-pressed="false"><span>Ruler hands</span></button>
+        <button class="tog" type="button" id="togArcPrev" aria-pressed="true" title="Arc from the last triangle to the main hour hand"><span>Since-last arc</span></button>
+      </div>
+      <label class="dens">Label density<input type="range" id="densIn" min="1" max="4" step="1" value="2"><span id="densOut"></span></label>
       <label class="k" for="dialSel">Dial style</label>
       <div class="theme-row">
         <select id="dialSel" aria-label="Dial style">
@@ -511,6 +527,8 @@
           <option value="radar">Radar</option>
         </select>
       </div>
+        </div>
+      </details>
       <button type="button" id="resetBtn" class="reset">Reset display to defaults</button>
     </section>
 
@@ -2493,7 +2511,7 @@
   // ---------- Updates ----------
   // Fetches the latest service worker; a new one installs, takes over and
   // the page reloads into the new version.
-  const APP_VERSION = 13;
+  const APP_VERSION = 14;
   $('updateBtn').onclick = async () => {
     const msg = $('updateMsg');
     const reg = 'serviceWorker' in navigator && window.isSecureContext && await navigator.serviceWorker.getRegistration().catch(() => null);
