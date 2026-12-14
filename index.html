@@ -287,9 +287,10 @@
   .tab[aria-selected="true"] { color: var(--text); background: rgba(255,255,255,0.14); box-shadow: inset 0 -2px 0 var(--accent); }
   .side.collapsed .tab[aria-selected="true"] { box-shadow: none; }
   .collapse { flex: none; width: 38px; padding: 8px 0; font-size: 0.9rem; border-radius: 10px; }
-  /* Every tab panel scrolls inside itself. */
-  .tabpanel { display: none; flex-direction: column; gap: 10px; overflow-y: auto; max-height: min(60vh, 520px);
-              scrollbar-width: thin; overscroll-behavior: contain; }
+  /* On phones and short windows the panels grow and the page scrolls. A panel
+     that scrolled inside itself trapped swipes that started on it, so the
+     bottom of the page could not be reached. */
+  .tabpanel { display: none; flex-direction: column; gap: 10px; }
   .tabpanel > * { flex-shrink: 0; }
   .side .tabpanel.active { display: flex; }
   .side.collapsed .tabpanel { display: none; }
@@ -363,8 +364,9 @@
   /* Wide and tall: the open tab fills the side column and scrolls; in the
      dashboard each panel shrinks to share its column and scrolls. */
   @media (min-width: 880px) and (min-height: 560px) {
-    .side .tabpanel.active { flex: 1 1 auto; min-height: 0; max-height: none; }
-    .layout.dash .tabpanel { flex: 0 1 auto; min-height: 150px; max-height: none; }
+    .tabpanel { overflow-y: auto; scrollbar-width: thin; overscroll-behavior: contain; }
+    .side .tabpanel.active { flex: 1 1 auto; min-height: 0; }
+    .layout.dash .tabpanel { flex: 0 1 auto; min-height: 150px; }
     .layout.dash #pLegend { flex: 1 1 0; min-height: 200px; }
   }
   /* Globe zoom */
@@ -2511,7 +2513,7 @@
   // ---------- Updates ----------
   // Fetches the latest service worker; a new one installs, takes over and
   // the page reloads into the new version.
-  const APP_VERSION = 14;
+  const APP_VERSION = 15;
   $('updateBtn').onclick = async () => {
     const msg = $('updateMsg');
     const reg = 'serviceWorker' in navigator && window.isSecureContext && await navigator.serviceWorker.getRegistration().catch(() => null);
